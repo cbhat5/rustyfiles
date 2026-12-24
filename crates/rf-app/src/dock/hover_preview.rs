@@ -472,7 +472,7 @@ fn activate_window(win: WinRef, cx: &mut App) {
 
 /// Read at each card's hover, so the switch works on a preview that is already open.
 fn peek_on(cx: &App) -> bool {
-    cx.try_global::<Settings>().is_none_or(|s| s.dock_preview_peek)
+    cx.try_global::<Settings>().is_some_and(|s| s.dock_preview_peek)
 }
 
 /// Read at the click, so the switch works on a preview that is already open.

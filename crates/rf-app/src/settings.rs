@@ -1931,7 +1931,7 @@ pub struct Settings {
     /// A middle click on a window's card in the hover preview asks that window to close, as on Windows' taskbar (off).
     pub dock_preview_middle_close: bool,
     /// Resting the pointer on a window's card in the hover preview shows that window on the screen and the others as glass, as on
-    /// Windows' taskbar (on; issue 1957: it is what the taskbar does, and the previews are the taskbar's).
+    /// Windows' taskbar (off: it calls an export of dwmapi.dll that has no name and no documentation; issue 1957).
     pub dock_preview_peek: bool,
     /// A right click on an app's icon in the dock opens the dock's own app menu (on). Off: it does nothing, as before.
     pub dock_app_menu: bool,
@@ -2486,7 +2486,7 @@ impl Default for Settings {
             dock_hover_previews: true,
             dock_hyperisland: false,
             dock_preview_middle_close: false,
-            dock_preview_peek: true,
+            dock_preview_peek: false,
             dock_app_menu: true,
             dock_gap_menu: false,
             dock_thin_when_maximized: true,
